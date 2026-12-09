@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this dataset or code, please cite it as below and cite the associated article."
-title: "When is AutoML worth it? Data and code for the temporal validation and metrological assessment of low-cost greenhouse sensor calibration"
+title: "When is AutoML worth it? Data and code for the temporal validation and on-microcontroller execution of calibration models for low-cost greenhouse sensors"
 type: dataset
-version: "1.0"
-date-released: "2026-11-02"
+version: "1.1"
+date-released: "2026-12-09"
 license: MIT
 authors:
   - family-names: "Rocha"
@@ -22,6 +22,9 @@ authors:
     given-names: "Iraê Amaral"
     orcid: "https://orcid.org/0000-0002-1336-0318"
     affiliation: "São Paulo State University (UNESP), Botucatu; University of São Paulo (ESALQ/USP), Piracicaba, Brazil"
+  - family-names: "Arroyo"
+    given-names: "Fernando Bittencourt"
+    affiliation: "Universidade Nove de Julho (UNINOVE), São Paulo, Brazil"
 keywords:
   - low-cost sensors
   - sensor calibration
@@ -29,5 +32,7 @@ keywords:
   - temporal validation
   - practical equivalence
   - greenhouse microclimate
+  - microcontroller
+  - ESP32
 repository-code: "https://github.com/lytruns/automl-lowcost-sensor-calibration-2026"
-doi: "10.5281/zenodo.23901071"
+doi: "10.5281/zenodo.25019493"

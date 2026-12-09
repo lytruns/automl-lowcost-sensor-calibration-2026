@@ -120,8 +120,8 @@ See `LICENSE`.
 
 ## How to cite
 
-Rocha, L. A. G., dos Santos Safre, A. L., de Sousa, R. L., Guerrini, I. A. (2026). When is AutoML worth it? Data and
-code [dataset and software]. Zenodo. https://doi.org/10.5281/zenodo.23901071. See also `CITATION.cff`.
+Rocha, L. A. G., dos Santos Safre, A. L., de Sousa, R. L., Guerrini, I. A., Arroyo, F. B. (2026). When is AutoML worth
+it? Data and code (version 1.1) [dataset and software]. Zenodo. https://doi.org/10.5281/zenodo.25019493. See also `CITATION.cff`.
 
 Corresponding author: Anderson Luiz dos Santos Safre, University of California Agriculture and Natural Resources
 (andersonsafre@ucanr.edu).
