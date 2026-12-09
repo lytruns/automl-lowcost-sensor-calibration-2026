@@ -43,21 +43,23 @@ def results():
 
 def fig_workflow():
     # Block diagram of the methodology. Text lines are kept short so that they fit
-    # inside the boxes; the content mirrors Sections 2.3-2.7 of main.tex.
+    # inside the boxes; the content mirrors Sections 2.3-2.8 of main.tex.
     import textwrap
     steps = [  # (heading, list of items; each item is wrapped to the box width)
         ("1. Acquisition", ["3 end devices, each with 5 sensor types (15 low-cost units); readings every ~3.6 s",
                             "Reference: Vaisala HMP45C + CR23X logger, 5-min records"]),
         ("2. Temporal harmonization", ["clocks converted to a common time base (UTC-3), verified by cross-correlation",
                                        "10-s grid; trailing 5-min means; 1,119 paired records"]),
-        ("3. Calibration models", ["linear (4 coef.); quadratic (10 coef.)", "random forest",
+        ("3. Calibration models", ["linear (4 coef.); quadratic (10 coef.)",
+                                   "random forests (5 to 300 trees); two small neural networks",
                                    "TPOT AutoML, pipeline search nested in each training set"]),
         ("4. Validation protocols", ["random split (leakage check)", "temporal holdout",
                                      "blocked CV, 1-h embargo (primary)", "walk-forward"]),
         ("5. Statistical assessment", ["paired moving-block bootstrap", "Diebold-Mariano test + Holm correction",
                                        "equivalence within practical-relevance margins", "seed stability; polynomial degree"]),
-        ("6. Deployment analyses", ["replica ablation (1 to 3 units)", "inference footprint",
-                                    "dynamic response and heating-cooling asymmetry", "node vs. gateway"]),
+        ("6. Deployment analyses", ["models run on an ESP32 fed with the recorded readings: error, memory, time",
+                                    "replica ablation (1 to 3 units)",
+                                    "dynamic response and heating-cooling asymmetry"]),
     ]
     # Two rows of three boxes, read left to right and then down (snake connector between the rows).
     fig, ax = plt.subplots(figsize=(7.2, 3.4))

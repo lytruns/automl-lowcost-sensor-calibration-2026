@@ -1,0 +1,5 @@
+build*/
+*.log
+firmware/replay_emlearn/rf_*.h
+firmware/replay_emlearn/eml_*.h
+firmware/replay_emlearn/variant.h

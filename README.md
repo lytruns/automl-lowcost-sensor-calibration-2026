@@ -2,15 +2,15 @@
 
 Data and analysis pipeline for the manuscript
 
-> **When is AutoML worth it? Temporal validation and metrological assessment of low-cost greenhouse sensor calibration**
-> L. A. G. Rocha, A. L. dos Santos Safre, R. L. de Sousa, I. A. Guerrini. Submitted to *Measurement* (Elsevier/IMEKO), 2026.
+> **When is AutoML worth it? Temporal validation and on-microcontroller execution of calibration models for low-cost greenhouse sensors**
+> L. A. G. Rocha, A. L. dos Santos Safre, R. L. de Sousa, I. A. Guerrini, F. B. Arroyo. 2026.
 
 Five low-cost air-temperature and relative-humidity sensor types (BMP180, BME280, DHT11, DHT22, LM35; three units
-each) were collocated with a Vaisala HMP45C reference probe in a commercial greenhouse (Botucatu, SP, Brazil,
+each) were collocated with a Vaisala HMP45C reference probe in a greenhouse (Botucatu, SP, Brazil,
 11-15 November 2018). The repository contains the raw records, the 5-min datasets, every script of the analysis
 (calibration models, validation protocols, nested AutoML search, statistical tests, equivalence analysis, replica
-ablation, dynamic response, energy and cost budgets) and the result files from which the tables and figures of the
-article are generated.
+ablation, dynamic response, energy and cost budgets), the firmware and the host programs used to execute the models
+on an ESP32, and the result files from which the tables and figures of the article are generated.
 
 ## Repository structure
 
@@ -28,6 +28,7 @@ dados/
 scripts/                      Numbered pipeline; shared settings in scripts/config.py
 resultados/                   CSV results, TPOT pipelines (JSON + pickled scikit-learn objects), figures
 MANUSCRITO_NOVO/tables, figures   Output folders of scripts 14, 15 and 17 (article tables and figures)
+esp32/                        Execution of the models on an ESP32 (firmware, host programs, results)
 ```
 
 ### Clock correction
@@ -74,10 +75,35 @@ All result files are included, so any script after 04 can be run directly on the
 
 Scalers and all pre-processing steps are refitted inside each training set (scikit-learn pipelines).
 
+## Execution on an ESP32 (`esp32/`)
+
+Ten calibration models (linear and quadratic regression, two multilayer perceptrons and random forests of 5 to 300
+trees) were executed on an ESP32 development board (Heltec WiFi LoRa 32, ESP32-D0WDQ6, 240 MHz, 4 MB of flash) by
+replaying the recorded readings. Each model is fitted on the computer within the training set of a block of the
+blocked cross-validation, written to a data partition of the flash memory and evaluated by the board on every record
+of the test block. The predictions of the board, the size of the model and the time per inference are stored and
+compared with scikit-learn. The sensors are not connected to the board and no current is measured.
+
+| File | Purpose | Main outputs |
+|---|---|---|
+| `firmware/replay_models/replay_models.ino` | Firmware: model stored in flash, prediction routines, serial protocol, timing at 240 and 80 MHz | |
+| `host_models.py` | Fits, exports and replays the ten models (and gradient boosting with `only=`) | `results_models/`, `results_gb/` |
+| `stats_models.py` | Ten random seeds and paired tests (Diebold-Mariano, Holm, block bootstrap, equivalence margins) | `results_models/stats_*.csv` |
+| `stats_gb.py` | Summary and tests of the gradient-boosting configurations | `results_gb/gb_*.csv` |
+| `host_extra.py` | Free heap, model read from flash or from a copy in RAM, visited nodes per inference | `results_extra/extra_measurements.csv` |
+| `stats_extra.py` | Share of predictions above the margins, estimated energy per inference, summary of `host_extra.py` | `results_extra/extra_summary.csv` |
+| `host_emlearn.py`, `firmware/replay_emlearn/` | Forest of 20 trees converted with emlearn (generated code and 16-bit node array) | `results_emlearn/` |
+| `make_outputs.py`, `make_extra_tables.py` | Figure and tables of the article and of the Supplementary Material | |
+
+The firmware is compiled with the Arduino core for the ESP32 (`arduino-cli compile --fqbn esp32:esp32:heltec_wifi_lora_32`).
+The host programs take the serial port as first argument, for example `python esp32/host_models.py COM3`. The
+programs whose names start with `stats_` or `make_` run on the computer from the result files provided. The headers
+that `host_emlearn.py gen` writes into `firmware/replay_emlearn/` are generated files and are not stored here.
+
 ## Environment
 
 Python 3.13 with the versions pinned in `requirements.txt` (pandas 2.3.2, numpy 2.3.3, scikit-learn 1.7.2,
-TPOT 1.1.0, matplotlib 3.10.8, dask 2026.3.0, openpyxl 3.1.5):
+TPOT 1.1.0, matplotlib 3.10.8, dask 2026.3.0, openpyxl 3.1.5; pyserial 3.5 and emlearn 0.23.2 for `esp32/`):
 
 ```
 pip install -r requirements.txt

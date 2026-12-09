@@ -1,0 +1,1 @@
+I chip=ESP32-D0WDQ6 rev=100 cores=2 cpu_mhz=240 flash=4194304 heap=315192 sketch=327456 model_partition=1441792 sdk=v6.1.1-dirty built=Dec  8 2026
