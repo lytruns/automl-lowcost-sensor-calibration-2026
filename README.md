@@ -23,7 +23,7 @@ dados/
     dataset_original_5min.csv      5-min dataset with the timestamps as recorded (kept for comparison only)
     dataset_corrigido_5min.csv     5-min dataset with the 60-min clock correction: the dataset used in the article
     dataset_info.json              Rows, period, ranges, discarded rows
-  cotacao_real_componentes_3_nos_2026.xlsx   Component quotation (2 Nov 2026) used by scripts/24_custo_no.py
+  cotacao_componentes_2026.xlsx   Component quotation (2 Nov 2026) used by scripts/24_custo_no.py
   README.md                   Data description and the clock-correction evidence (in Portuguese)
 scripts/                      Numbered pipeline; shared settings in scripts/config.py
 resultados/                   CSV results, TPOT pipelines (JSON + pickled scikit-learn objects), figures
